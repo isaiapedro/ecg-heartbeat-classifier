@@ -1,42 +1,28 @@
-# ECG Heartbeat Classifier
-### (Ensemble Neural Network - ANN, CNN & LSTM)
+# isaiapedro/ecg-heartbeat-classifier
+## Overview
+This repository provides an ensemble neural network composed of ANN, CNN and LSTM that classifies ECG signals according to different cardiac conditions. The model achieves an ensemble accuracy of 92% on the test set.
 
-## Contents
+## Tech stack
+* Primary language: Python
+* Deep Learning frameworks: TensorFlow
+* Machine Learning libraries: Scikit-learn
 
-- [How to run](#how-to-run)
-- [Introduction](#introduction)
-- [Data Overview](#data-overview)
-- [Results](#results)
-- [Conclusion](#conclusion)
-  
-## How to Run
+## Getting started
+1. Clone the repository using `git clone https://github.com/isaiapedro/ecg-heartbeat-classifier.git`
+2. Install Docker Desktop and run `docker run -it --rm -p 8888:8888 -v "${pwd}:/tf/notebooks" tensorflow/tensorflow:latest-jupyter` to start the Jupyter Notebook
+3. Navigate to the repository directory and run `python model.py` to train the models
 
-<br>
+## Project layout
+The project is organized into several files:
+* `model.py`: contains the neural network architectures for ANN, CNN, LSTM, and ensemble
+* `preprocessing.py`: contains functions for data preprocessing, filtering, and normalization
+* `README.md`: provides an overview of the repository and its contents
 
-With Docker installed, run Docker Desktop and the jupyter notebook image with the following command
+## Testing
+To run tests, navigate to the repository directory and run `python model.py` to train the models. The accuracy of each model can be evaluated using the `evaluate_model` function in `model.py`.
 
-<br>
+## Configuration
+Environment variables are not explicitly mentioned in the context. However, the `StandardScaler` is used for normalization in the preprocessing pipeline.
 
-```
-docker run -it --rm -p 8888:8888 -v "${pwd}:/tf/notebooks" tensorflow/tensorflow:latest-jupyter
-```
-
-## Introduction
-
-This repository was made to build a classifier that finds medical patterns based of eletrocardiografic signals with great precision, using the [MIT-BIH Arrhythmia Dataset and The PTB Diagnostic ECG Database](https://www.kaggle.com/datasets/shayanfazeli/heartbeat).
-
-<br/>
-
-Later on, this model will be used to predict streamed medical data with the help of a database and the frameworks Spark Streaming and Kafka. The dataset is preprocessed by filtering out noise above 50 Hz and normalizing the signals.
-
-## Data Overview
-
-The dataset consists of 12,000 ECG recordings from 1,440 patients, each recording lasting for 10 minutes. The recordings are labeled with one of four classes: 0 (normal), 1 (pre-excitation syndrome), 2 (atrial fibrillation), and 3 (ventricular tachycardia).
-
-## Results
-
-The model achieves an ensemble accuracy of 92% on the test set, outperforming individual models.
-
-## Conclusion
-
-This repository provides a pre-trained ECG classifier that can be used for medical diagnosis. The dataset is available for download from [Kaggle](https://www.kaggle.com/datasets/shayanfazeli/heartbeat).
+## Ensemble
+The ensemble model combines the predictions of individual ANN, CNN, and LSTM models to produce a final prediction. The ensemble accuracy can be evaluated using the `ensemble_preds` variable in `model.py`.
